@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الشروق إلكتريك | مستلزمات الكهرباء للمصانع</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg.JPG" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f9fafb;
+      --surface-alt: #fff5f5;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --red: #dc2626;
+      --red-hover: #b91c1c;
+      --red-soft: rgba(220, 38, 38, 0.12);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111318;
+      --surface: #1a1d24;
+      --surface-alt: #241719;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #2c313c;
+      --red: #ef4444;
+      --red-hover: #dc2626;
+      --red-soft: rgba(239, 68, 68, 0.18);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      background: var(--bg);
+      border-bottom: 2px solid var(--red);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      color: var(--red);
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover { border-color: var(--red); }
+
+    .btn-red {
+      background: var(--red);
+      color: #ffffff;
+      border-color: var(--red);
+    }
+
+    .btn-red:hover { background: var(--red-hover); }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      border-radius: 8px;
+    }
+
+    .lang-wrapper { position: relative; }
+
+    .flag-btn {
+      height: 42px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .flag-btn:hover { border-color: var(--red); }
+
+    .lang-dropdown {
+      display: none;
+      position: absolute;
+      top: 48px;
+      inset-inline-start: 0;
+      min-width: 195px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 6px;
+      z-index: 50;
+    }
+
+    .lang-dropdown.open { display: block; }
+
+    .lang-option {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-align: start;
+    }
+
+    .lang-option:hover { background: var(--surface); }
+
+    .lang-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-check {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .burger-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .burger-btn span {
+      width: 20px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    .menu-drawer {
+      display: none;
+      position: fixed;
+      top: 72px;
+      inset-inline-end: 16px;
+      width: min(360px, calc(100vw - 32px));
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      z-index: 45;
+    }
+
+    .menu-drawer.open { display: block; }
+
+    .menu-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .menu-item:last-child { border-bottom: none; }
+
+    .menu-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .payment-logos {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pay-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .pay-logo.selected {
+      border-color: var(--red);
+      box-shadow: 0 0 0 2px var(--red-soft);
+    }
+
+    .logo-instapay { color: #6d28d9; }
+    .logo-vodafone { color: #dc2626; }
+
+    .back-bar {
+      display: none;
+      padding: 14px 0 4px;
+    }
+
+    .back-bar.active {
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--red);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .back-link:hover { background: var(--surface-alt); }
+
+    .search-section {
+      padding: 20px 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-box {
+      display: flex;
+      gap: 10px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .search-box input:focus {
+      outline: 2px solid var(--red-soft);
+      border-color: var(--red);
+    }
+
+    .admin-toast {
+      display: none;
+      max-width: 680px;
+      margin: 12px auto 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--red);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .admin-toast.show { display: block; }
+
+    .admin-panel {
+      display: none;
+      margin-top: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--red);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .admin-panel.active { display: block; }
+
+    .admin-stats-bar {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    body.admin-mode .admin-stats-bar { display: block; }
+
+    .item-form-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .admin-grid input,
+    .admin-grid select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .section-title {
+      margin: 24px 0 14px;
+      font-size: 1.2rem;
+      border-inline-start: 4px solid var(--red);
+      padding-inline-start: 10px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .card:hover { border-color: var(--red); }
+
+    .card-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .card-price {
+      color: var(--red);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .card-footer-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .admin-actions-row {
+      display: none;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    body.admin-mode .admin-actions-row { display: flex; }
+
+    .inline-edit-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inline-edit-box input,
+    .inline-edit-box select {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      width: 100%;
+    }
+
+    .categories-section {
+      margin: 20px 0 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .cat-header-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .cat-arrow {
+      transition: transform 0.2s ease;
+      color: var(--red);
+      font-size: 1.1rem;
+    }
+
+    .cat-arrow.open { transform: rotate(90deg); }
+
+    .cat-body {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cat-body.open { display: block; }
+
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .cat-chip.active {
+      background: var(--red);
+      color: #ffffff;
+      border-color: var(--red);
+    }
+
+    .admin-cat-editor {
+      display: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    body.admin-mode .admin-cat-editor { display: block; }
+
+    .cat-manage-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-manage-row input {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .item-detail-page {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 18px 0 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .item-detail-page.active { display: block; }
+
+    .detail-img {
+      max-width: 320px;
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .payment-step {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .payment-step.active { display: block; }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .wa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .wa-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .wa-item:hover { border-color: var(--red); }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .floating-wa-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      z-index: 42;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .floating-wa-btn:hover { transform: scale(1.06); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <div class="brand">
+        <h1 id="brandTitle">الشروق إلكتريك</h1>
+        <p id="brandDesc">متخصصون في بيع الحساسات (البروكسيميتي والفوتوسيل)، عدادات الحرارة، الأسلاك الكهربائية، وكل مستلزمات الكهرباء للمصانع</p>
+      </div>
+      <div class="header-controls">
+        <button class="btn btn-sm" id="topCartBtn" type="button">
+          <span id="cartBtnLabel">السلة</span> (<span id="cartCount">0</span>)
+        </button>
+
+        <div class="lang-wrapper" id="langWrapper">
+          <button class="flag-btn" id="flagMenuBtn" type="button" aria-label="اللغات">
+            <svg width="24" height="16" viewBox="0 0 60 36" aria-hidden="true">
+              <rect width="60" height="36" fill="#012169"/>
+              <path d="M0 0 L60 36 M60 0 L0 36" stroke="#ffffff" stroke-width="6"/>
+              <path d="M0 0 L60 36 M60 0 L0 36" stroke="#c8102e" stroke-width="3.6"/>
+              <path d="M30 0 V36 M0 18 H60" stroke="#ffffff" stroke-width="10"/>
+              <path d="M30 0 V36 M0 18 H60" stroke="#c8102e" stroke-width="6"/>
+            </svg>
+          </button>
+          <div class="lang-dropdown" id="langDropdown" role="menu">
+            <button class="lang-option" type="button" data-lang="ar" onclick="setLanguage('ar')">
+              <span class="lang-left">
+                <svg width="20" height="14" viewBox="0 0 30 20" aria-hidden="true">
+                  <rect width="30" height="6.66" y="0" fill="#ce1126"/>
+                  <rect width="30" height="6.67" y="6.66" fill="#ffffff"/>
+                  <rect width="30" height="6.67" y="13.33" fill="#000000"/>
+                </svg>
+                <span>العربية</span>
+              </span>
+              <span class="lang-check" id="check-ar">✓</span>
+            </button>
+            <button class="lang-option" type="button" data-lang="en" onclick="setLanguage('en')">
+              <span class="lang-left">
+                <svg width="20" height="14" viewBox="0 0 60 36" aria-hidden="true">
+                  <rect width="60" height="36" fill="#012169"/>
+                  <path d="M0 0 L60 36 M60 0 L0 36" stroke="#ffffff" stroke-width="6"/>
+                  <path d="M0 0 L60 36 M60 0 L0 36" stroke="#c8102e" stroke-width="3.6"/>
+                  <path d="M30 0 V36 M0 18 H60" stroke="#ffffff" stroke-width="10"/>
+                  <path d="M30 0 V36 M0 18 H60" stroke="#c8102e" stroke-width="6"/>
+                </svg>
+                <span>English</span>
+              </span>
+              <span class="lang-check" id="check-en"></span>
+            </button>
+            <button class="lang-option" type="button" data-lang="zh" onclick="setLanguage('zh')">
+              <span class="lang-left">
+                <svg width="20" height="14" viewBox="0 0 30 20" aria-hidden="true">
+                  <rect width="30" height="20" fill="#de2910"/>
+                  <polygon points="6,4 7.2,7.6 10.9,7.6 7.9,9.8 9.1,13.4 6,11.2 2.9,13.4 4.1,9.8 1.1,7.6 4.8,7.6" fill="#ffde00"/>
+                </svg>
+                <span>中文</span>
+              </span>
+              <span class="lang-check" id="check-zh"></span>
+            </button>
+          </div>
+        </div>
+
+        <button class="burger-btn" id="menuToggleBtn" type="button" aria-label="القائمة">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="menu-drawer" id="menuDrawer" aria-label="تفاصيل الموقع">
+    <div class="menu-item">
+      <strong id="lblTheme">المظهر:</strong>
+      <div class="menu-links">
+        <button class="btn btn-sm" id="themeToggle" type="button">المظهر الداكن</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <strong id="lblAddressTitle">العنوان:</strong>
+      <p id="lblAddressText" style="color:var(--muted); margin-top:4px;">العاشر من رمضان — جراند مول أمام دار المناسبات</p>
+      <div class="menu-links">
+        <a class="btn btn-sm" id="lblMapLink" href="https://maps.app.goo.gl/Bb95Ec67MjNFFEyj9" target="_blank" rel="noopener">خرائط جوجل (Google Maps)</a>
+      </div>
+    </div>
+    <div class="menu-item">
+      <strong id="lblContactTitle">مواقعنا وطرق التواصل والاستفسار:</strong>
+      <div class="menu-links">
+        <button class="btn btn-red btn-sm" id="openWaModal" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.52 2 2.04 6.48 2.04 12c0 1.77.46 3.5 1.34 5.03L2 22l5.12-1.34A9.93 9.93 0 0 0 12.04 22C17.56 22 22.04 17.52 22.04 12S17.56 2 12.04 2zm5.82 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          <span id="lblWaBtn">واتساب</span>
+        </button>
+        <a class="btn btn-sm" id="lblFbLink" href="https://www.facebook.com/share/19nN3HU6RM/?mibextid=wwXIfr" target="_blank" rel="noopener">فيسبوك</a>
+        <a class="btn btn-sm" id="lblIgLink" href="https://www.instagram.com/al_shorouk_electric_group/#" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>إنستغرام</span>
+        </a>
+      </div>
+    </div>
+    <div class="menu-item">
+      <strong id="lblPolicyTitle">السياسة:</strong>
+      <p id="lblPolicyText" style="color:var(--muted); margin-top:4px;">البضاعة المباعة لا تُرد ولا تُستبدل.</p>
+    </div>
+  </aside>
+
+  <div class="container">
+    <div class="back-bar" id="backBar">
+      <button class="back-link" id="backHomeBtn" type="button">
+        <span>&#8594;</span>
+        <span id="lblBackHome">الرجوع للصفحة الرئيسية</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="homeView">
+    <section class="search-section">
+      <div class="container">
+        <form class="search-box" id="searchForm">
+          <input type="text" id="searchInput" placeholder="ابحث بالاسم أو المواصفات..." />
+          <button class="btn btn-red" id="searchBtn" type="submit">بحث</button>
+        </form>
+
+        <div class="admin-toast" id="adminToast">أنت الآن في وضع Admin</div>
+
+        <div class="admin-panel" id="adminPanel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <strong id="lblAdminTitle">وضع Admin — إضافة بند جديد وتعديل الأسعار</strong>
+            <button class="btn btn-sm" id="exitAdminBtn" type="button">إغلاق</button>
+          </div>
+
+          <div class="admin-stats-bar">
+            <span id="lblVisitorsCount">عدد الأشخاص الذين دخلوا الموقع:</span>
+            <span id="visitorCountNumber">0</span>
+          </div>
+
+          <div class="item-form-box">
+            <strong id="lblAddBoxTitle">مربع إضافة البند</strong>
+            <div class="admin-grid">
+              <input type="text" id="newName" placeholder="اسم البند" />
+              <input type="text" id="newPrice" placeholder="السعر" />
+              <input type="text" id="newSpec" placeholder="المواصفات" />
+              <select id="newCategory">
+                <option value="">بدون قسم</option>
+              </select>
+              <input type="text" id="newImageUrl" placeholder="رابط الصورة (اختياري)" />
+              <input type="file" id="newImageFile" accept="image/*" aria-label="اختيار صورة" />
+            </div>
+            <div style="margin-top:10px;">
+              <button class="btn btn-red" id="addProductBtn" type="button">إضافة البند</button>
+            </div>
+          </div>
+
+          <div class="item-form-box">
+            <strong id="lblPercentBoxTitle">زيادة أسعار قسم بنسبة مئوية</strong>
+            <div class="admin-grid">
+              <select id="percentTargetCategory">
+                <option value="">اختر القسم</option>
+              </select>
+              <input type="text" id="percentIncreaseInput" placeholder="النسبة مثل 5% أو 10%" />
+              <button class="btn btn-red" id="applyPercentBtn" type="button">نسبة الزيادة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <h2 class="section-title" id="lblItemsTitle">الأصناف</h2>
+      <div class="products-grid" id="productsGrid"></div>
+
+      <section class="categories-section" id="categoriesSection">
+        <button class="cat-header-btn" id="catToggleBtn" type="button">
+          <span id="lblCategoriesTitle">الأقسام</span>
+          <span class="cat-arrow" id="catArrow">&#9664;</span>
+        </button>
+
+        <div class="cat-body" id="catBody">
+          <div class="cat-chips" id="catChips"></div>
+
+          <div class="admin-cat-editor">
+            <strong id="lblManageCats">تعديل وإضافة الأقسام (Admin)</strong>
+            <div class="cat-manage-row">
+              <input type="text" id="newCatInput" placeholder="اسم قسم جديد" />
+              <button class="btn btn-red btn-sm" id="addCatBtn" type="button">إضافة قسم</button>
+            </div>
+            <div id="catManageList" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <main class="container">
+    <section class="item-detail-page" id="itemDetailPage">
+      <img id="detailImg" class="detail-img" src="" alt="" style="display:none;" />
+      <h2 id="detailName"></h2>
+      <p id="detailCat" style="color:var(--red); font-weight:600; margin-top:4px;"></p>
+      <p id="detailPrice" style="color:var(--red); font-weight:700; margin-top:8px;"></p>
+      <p id="detailSpec" style="color:var(--muted); margin-top:8px;"></p>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+        <button class="btn btn-red" id="startItemBuyBtn" type="button">شراء</button>
+        <button class="btn" id="detailAddCartBtn" type="button">إضافة للسلة</button>
+      </div>
+
+      <div class="payment-step" id="detailPaymentStep">
+        <h4 id="lblPayTitle">اختر طريقة الدفع</h4>
+        <div class="payment-logos">
+          <button class="pay-logo logo-instapay" type="button" data-method="InstaPay" onclick="selectPayment('InstaPay', this)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L4 12l8 10 8-10-8-10zm0 4.2L16.7 12 12 17.8 7.3 12 12 6.2z"/>
+            </svg>
+            <span>InstaPay</span>
+          </button>
+          <button class="pay-logo logo-vodafone" type="button" data-method="Vodafone Cash" onclick="selectPayment('Vodafone Cash', this)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/>
+              <path d="M12 7.5c2.2 0 3.8 1.6 3.8 3.7 0 2.7-2.6 4.8-3.8 5.3-1.2-.5-3.8-2.6-3.8-5.3 0-1.5.9-2.7 2.2-3.3"/>
+            </svg>
+            <span>Vodafone Cash</span>
+          </button>
+        </div>
+        <p id="detailPayAccount" style="margin-top:10px; font-size:0.92rem; color:var(--muted);"></p>
+        <button class="btn btn-red" id="confirmDetailOrderBtn" type="button" style="margin-top:12px;">إتمام الطلب على واتساب</button>
+      </div>
+    </section>
+  </main>
+
+  <button class="floating-wa-btn" id="floatingWaBtn" type="button" aria-label="واتساب">
+    <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#25d366"/>
+      <path d="M44.6 19.3A17.7 17.7 0 0 0 16.8 40.7L14.5 49l8.5-2.2a17.7 17.7 0 0 0 8.5 2.2h.01c9.8 0 17.7-7.9 17.7-17.7 0-4.7-1.8-9.2-5.2-12.5zM32.1 46a14.7 14.7 0 0 1-7.5-2l-.5-.3-5 1.3 1.3-4.9-.4-.5a14.7 14.7 0 1 1 12.6 7.1h.01zm8-11c-.4-.2-2.6-1.3-3-1.4-.4-.2-.7-.2-1 .2s-1.2 1.4-1.4 1.7c-.3.3-.5.3-.9.1-2.4-1.2-4-2.1-5.6-4.8-.4-.7.4-.7 1.1-2.1.1-.3.1-.5 0-.7-.1-.2-1-2.4-1.4-3.3-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.4-1.6 1.6-1.6 3.8 0 2.2 1.6 4.4 1.8 4.7.2.3 3.2 4.9 7.8 6.9 3.6 1.6 4.3 1.3 5.1 1.2.8-.1 2.6-1.1 3-2.1.4-1 .4-1.9.3-2.1-.1-.2-.4-.3-.9-.5z" fill="#ffffff"/>
+    </svg>
+  </button>
+
+  <div class="modal-backdrop" id="waModal" role="dialog" aria-modal="true" aria-label="واتساب">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 id="lblWaModalTitle">واتساب</h3>
+        <button class="btn btn-sm" id="closeWaModal" type="button">إغلاق</button>
+      </div>
+      <div class="wa-list">
+        <a class="wa-item" href="https://wa.me/201007979278" target="_blank" rel="noopener">
+          <span>01007979278</span>
+          <span style="color:var(--red);">WhatsApp</span>
+        </a>
+        <a class="wa-item" href="https://wa.me/201025840167" target="_blank" rel="noopener">
+          <span>01025840167</span>
+          <span style="color:var(--red);">WhatsApp</span>
+        </a>
+        <a class="wa-item" href="https://wa.me/201025556471" target="_blank" rel="noopener">
+          <span>01025556471</span>
+          <span style="color:var(--red);">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-label="السلة">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 id="lblCartModalTitle">السلة</h3>
+        <button class="btn btn-sm" id="closeCartModal" type="button">إغلاق</button>
+      </div>
+      <div id="cartItems" style="margin-top:12px;"></div>
+      <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+        <button class="btn btn-red" id="cartBuyBtn" type="button" style="flex:1;">شراء ودفع</button>
+        <button class="btn" id="clearCartBtn" type="button">تفريغ</button>
+      </div>
+      <div class="payment-step" id="cartPaymentStep">
+        <h4>اختر طريقة الدفع</h4>
+        <div class="payment-logos">
+          <button class="pay-logo logo-instapay" type="button" data-method="InstaPay" onclick="selectCartPayment('InstaPay', this)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L4 12l8 10 8-10-8-10zm0 4.2L16.7 12 12 17.8 7.3 12 12 6.2z"/>
+            </svg>
+            <span>InstaPay</span>
+          </button>
+          <button class="pay-logo logo-vodafone" type="button" data-method="Vodafone Cash" onclick="selectCartPayment('Vodafone Cash', this)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/>
+              <path d="M12 7.5c2.2 0 3.8 1.6 3.8 3.7 0 2.7-2.6 4.8-3.8 5.3-1.2-.5-3.8-2.6-3.8-5.3 0-1.5.9-2.7 2.2-3.3"/>
+            </svg>
+            <span>Vodafone Cash</span>
+          </button>
+        </div>
+        <p id="cartPayAccount" style="margin-top:10px; font-size:0.92rem; color:var(--muted);"></p>
+        <button class="btn btn-red" id="confirmCartOrderBtn" type="button" style="width:100%; margin-top:12px;">إتمام الطلب على واتساب</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_SECRET = "Z.Y.K123321";
+    const PRIMARY_WHATSAPP = "201007979278";
+    const PRODUCTS_KEY = "elshorouk_electric_products_v3";
+    const CATS_KEY = "elshorouk_electric_cats_v1";
+    const VISITORS_KEY = "elshorouk_electric_visitors_v1";
+    const THEME_KEY = "elshorouk_electric_theme_v1";
+    const LANG_KEY = "elshorouk_electric_lang_v1";
+    const PAYMENT_ACCOUNTS = {
+      "InstaPay": "01007979278",
+      "Vodafone Cash": "01025840167"
+    };
+
+    const I18N = {
+      ar: {
+        dir: "rtl",
+        brandTitle: "الشروق إلكتريك",
+        brandDesc: "متخصصون في بيع الحساسات (البروكسيميتي والفوتوسيل)، عدادات الحرارة، الأسلاك الكهربائية، وكل مستلزمات الكهرباء للمصانع",
+        cartBtn: "السلة",
+        themeLabel: "المظهر:",
+        themeDark: "المظهر الداكن",
+        themeLight: "المظهر الفاتح",
+        addressTitle: "العنوان:",
+        addressText: "العاشر من رمضان — جراند مول أمام دار المناسبات",
+        mapLink: "خرائط جوجل (Google Maps)",
+        contactTitle: "مواقعنا وطرق التواصل والاستفسار:",
+        waBtn: "واتساب",
+        fbLink: "فيسبوك",
+        igLink: "إنستغرام",
+        policyTitle: "السياسة:",
+        policyText: "البضاعة المباعة لا تُرد ولا تُستبدل.",
+        backHome: "الرجوع للصفحة الرئيسية",
+        searchPlaceholder: "ابحث بالاسم أو المواصفات...",
+        searchBtn: "بحث",
+        adminToast: "أنت الآن في وضع Admin",
+        adminTitle: "وضع Admin — إضافة بند جديد وتعديل الأسعار",
+        visitorsLabel: "عدد الأشخاص الذين دخلوا الموقع:",
+        addBoxTitle: "مربع إضافة البند",
+        percentBoxTitle: "زيادة أسعار قسم بنسبة مئوية",
+        percentPlaceholder: "النسبة مثل 5% أو 10%",
+        percentBtn: "نسبة الزيادة",
+        chooseCat: "اختر القسم",
+        editBtn: "تعديل",
+        saveEditBtn: "حفظ التعديل",
+        cancelEditBtn: "إلغاء",
+        newName: "اسم البند",
+        newPrice: "السعر",
+        newSpec: "المواصفات",
+        newImageUrl: "رابط الصورة (اختياري)",
+        addProductBtn: "إضافة البند",
+        itemsTitle: "الأصناف",
+        categoriesTitle: "الأقسام",
+        allCats: "الكل",
+        manageCats: "تعديل وإضافة الأقسام (Admin)",
+        newCatPlaceholder: "اسم قسم جديد",
+        addCatBtn: "إضافة قسم",
+        addToCart: "إضافة للسلة",
+        buyBtn: "شراء",
+        payTitle: "اختر طريقة الدفع",
+        confirmOrder: "إتمام الطلب على واتساب",
+        cartEmpty: "السلة فارغة حالياً."
+      },
+      en: {
+        dir: "ltr",
+        brandTitle: "El Shorouk Electric",
+        brandDesc: "Specialists in proximity & photocell sensors, temperature controllers, electrical cables, and industrial electrical supplies",
+        cartBtn: "Cart",
+        themeLabel: "Theme:",
+        themeDark: "Dark Mode",
+        themeLight: "Light Mode",
+        addressTitle: "Address:",
+        addressText: "10th of Ramadan — Grand Mall opposite Event Hall",
+        mapLink: "Google Maps",
+        contactTitle: "Our Platforms, Contact & Inquiries:",
+        waBtn: "WhatsApp",
+        fbLink: "Facebook",
+        igLink: "Instagram",
+        policyTitle: "Policy:",
+        policyText: "Sold goods are non-refundable and non-exchangeable.",
+        backHome: "Back to Home",
+        searchPlaceholder: "Search by name or specs...",
+        searchBtn: "Search",
+        adminToast: "You are now in Admin mode",
+        adminTitle: "Admin Mode — Add items and edit prices",
+        visitorsLabel: "Total visitors who entered the site:",
+        addBoxTitle: "Add Item Box",
+        percentBoxTitle: "Increase Category Prices by Percentage",
+        percentPlaceholder: "Percentage e.g. 5% or 10%",
+        percentBtn: "Percentage Increase",
+        chooseCat: "Select Category",
+        editBtn: "Edit",
+        saveEditBtn: "Save",
+        cancelEditBtn: "Cancel",
+        newName: "Item name",
+        newPrice: "Price",
+        newSpec: "Specifications",
+        newImageUrl: "Image URL (optional)",
+        addProductBtn: "Add Item",
+        itemsTitle: "Items",
+        categoriesTitle: "Categories",
+        allCats: "All",
+        manageCats: "Edit & Add Categories (Admin)",
+        newCatPlaceholder: "New category name",
+        addCatBtn: "Add Category",
+        addToCart: "Add to Cart",
+        buyBtn: "Buy",
+        payTitle: "Choose Payment Method",
+        confirmOrder: "Complete Order on WhatsApp",
+        cartEmpty: "Cart is currently empty."
+      },
+      zh: {
+        dir: "ltr",
+        brandTitle: "El Shorouk Electric",
+        brandDesc: "专业供应接近传感器、光电传感器、温控仪表、电线电缆及工厂电气配件",
+        cartBtn: "购物车",
+        themeLabel: "外观：",
+        themeDark: "深色模式",
+        themeLight: "浅色模式",
+        addressTitle: "地址：",
+        addressText: "斋月十日城 — Grand Mall 礼堂对面",
+        mapLink: "谷歌地图 (Google Maps)",
+        contactTitle: "我们的平台、联系方式与咨询：",
+        waBtn: "WhatsApp",
+        fbLink: "Facebook",
+        igLink: "Instagram",
+        policyTitle: "政策：",
+        policyText: "售出商品概不退换。",
+        backHome: "返回首页",
+        searchPlaceholder: "按名称或规格搜索...",
+        searchBtn: "搜索",
+        adminToast: "您现在处于 Admin 模式",
+        adminTitle: "Admin 模式 — 添加商品与修改价格",
+        visitorsLabel: "访问网站的总人数：",
+        addBoxTitle: "添加商品框",
+        percentBoxTitle: "按百分比提高指定分类价格",
+        percentPlaceholder: "百分比 如 5% 或 10%",
+        percentBtn: "百分比增加",
+        chooseCat: "选择分类",
+        editBtn: "编辑",
+        saveEditBtn: "保存",
+        cancelEditBtn: "取消",
+        newName: "商品名称",
+        newPrice: "价格",
+        newSpec: "规格参数",
+        newImageUrl: "图片链接（可选）",
+        addProductBtn: "添加商品",
+        itemsTitle: "商品列表",
+        categoriesTitle: "分类",
+        allCats: "全部",
+        manageCats: "编辑与添加分类 (Admin)",
+        newCatPlaceholder: "新分类名称",
+        addCatBtn: "添加分类",
+        addToCart: "加入购物车",
+        buyBtn: "购买",
+        payTitle: "选择支付方式",
+        confirmOrder: "在 WhatsApp 完成订单",
+        cartEmpty: "购物车当前为空。"
+      }
+    };
+
+    function incrementVisitorCount() {
+      try {
+        const current = Number(localStorage.getItem(VISITORS_KEY) || "0");
+        const next = current + 1;
+        localStorage.setItem(VISITORS_KEY, String(next));
+        return next;
+      } catch (e) {
+        return 1;
+      }
+    }
+
+    const visitorCount = incrementVisitorCount();
+
+    function loadProducts() {
+      try {
+        const saved = localStorage.getItem(PRODUCTS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveProducts() {
+      try { localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products)); } catch (e) {}
+    }
+
+    function loadCategories() {
+      try {
+        const saved = localStorage.getItem(CATS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveCategories() {
+      try { localStorage.setItem(CATS_KEY, JSON.stringify(categories)); } catch (e) {}
+    }
+
+    let products = loadProducts();
+    let categories = loadCategories();
+    let cart = [];
+    let isAdmin = false;
+    let editingItemId = null;
+    let currentFilter = "";
+    let selectedCategory = "";
+    let activeItem = null;
+    let chosenPayment = "";
+    let chosenCartPayment = "";
+    let currentLang = "ar";
+
+    const htmlEl = document.documentElement;
+    const menuDrawer = document.getElementById("menuDrawer");
+    const langDropdown = document.getElementById("langDropdown");
+    const themeToggle = document.getElementById("themeToggle");
+    const homeView = document.getElementById("homeView");
+    const backBar = document.getElementById("backBar");
+    const itemDetailPage = document.getElementById("itemDetailPage");
+    const detailPaymentStep = document.getElementById("detailPaymentStep");
+    const cartPaymentStep = document.getElementById("cartPaymentStep");
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const adminToast = document.getElementById("adminToast");
+    const adminPanel = document.getElementById("adminPanel");
+    const productsGrid = document.getElementById("productsGrid");
+    const waModal = document.getElementById("waModal");
+    const cartModal = document.getElementById("cartModal");
+    const catBody = document.getElementById("catBody");
+    const catArrow = document.getElementById("catArrow");
+
+    function updateThemeButtonText() {
+      const dark = htmlEl.getAttribute("data-theme") === "dark";
+      const t = I18N[currentLang] || I18N.ar;
+      themeToggle.textContent = dark ? t.themeLight : t.themeDark;
+    }
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      updateThemeButtonText();
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    }
+
+    applyTheme((() => {
+      try { return localStorage.getItem(THEME_KEY) || "light"; } catch (e) { return "light"; }
+    })());
+
+    themeToggle.addEventListener("click", () => {
+      applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    function setLanguage(lang) {
+      const t = I18N[lang] || I18N.ar;
+      currentLang = lang;
+      htmlEl.setAttribute("lang", lang);
+      htmlEl.setAttribute("dir", t.dir);
+
+      ["ar", "en", "zh"].forEach((code) => {
+        const el = document.getElementById(`check-${code}`);
+        if (el) el.textContent = code === lang ? "✓" : "";
+      });
+
+      document.getElementById("brandTitle").textContent = t.brandTitle;
+      document.getElementById("brandDesc").textContent = t.brandDesc;
+      document.getElementById("cartBtnLabel").textContent = t.cartBtn;
+      document.getElementById("lblTheme").textContent = t.themeLabel;
+      document.getElementById("lblAddressTitle").textContent = t.addressTitle;
+      document.getElementById("lblAddressText").textContent = t.addressText;
+      document.getElementById("lblMapLink").textContent = t.mapLink;
+      document.getElementById("lblContactTitle").textContent = t.contactTitle;
+      document.getElementById("lblWaBtn").textContent = t.waBtn;
+      document.getElementById("lblFbLink").textContent = t.fbLink;
+      document.getElementById("lblIgLink").querySelector("span").textContent = t.igLink;
+      document.getElementById("lblPolicyTitle").textContent = t.policyTitle;
+      document.getElementById("lblPolicyText").textContent = t.policyText;
+      document.getElementById("lblBackHome").textContent = t.backHome;
+      searchInput.placeholder = t.searchPlaceholder;
+      document.getElementById("searchBtn").textContent = t.searchBtn;
+      adminToast.textContent = t.adminToast;
+      document.getElementById("lblAdminTitle").textContent = t.adminTitle;
+      document.getElementById("lblVisitorsCount").textContent = t.visitorsLabel;
+      document.getElementById("visitorCountNumber").textContent = visitorCount;
+      document.getElementById("lblAddBoxTitle").textContent = t.addBoxTitle;
+      document.getElementById("lblPercentBoxTitle").textContent = t.percentBoxTitle;
+      document.getElementById("percentIncreaseInput").placeholder = t.percentPlaceholder;
+      document.getElementById("applyPercentBtn").textContent = t.percentBtn;
+      document.getElementById("newName").placeholder = t.newName;
+      document.getElementById("newPrice").placeholder = t.newPrice;
+      document.getElementById("newSpec").placeholder = t.newSpec;
+      document.getElementById("newImageUrl").placeholder = t.newImageUrl;
+      document.getElementById("addProductBtn").textContent = t.addProductBtn;
+      document.getElementById("lblItemsTitle").textContent = t.itemsTitle;
+      document.getElementById("lblCategoriesTitle").textContent = t.categoriesTitle;
+      document.getElementById("lblManageCats").textContent = t.manageCats;
+      document.getElementById("newCatInput").placeholder = t.newCatPlaceholder;
+      document.getElementById("addCatBtn").textContent = t.addCatBtn;
+      document.getElementById("startItemBuyBtn").textContent = t.buyBtn;
+      document.getElementById("detailAddCartBtn").textContent = t.addToCart;
+      document.getElementById("lblPayTitle").textContent = t.payTitle;
+      document.getElementById("confirmDetailOrderBtn").textContent = t.confirmOrder;
+      document.getElementById("lblCartModalTitle").textContent = t.cartBtn;
+      document.getElementById("confirmCartOrderBtn").textContent = t.confirmOrder;
+
+      updateThemeButtonText();
+      renderCategoriesUI();
+      renderProducts();
+      langDropdown.classList.remove("open");
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    }
+
+    document.getElementById("flagMenuBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      langDropdown.classList.toggle("open");
+      menuDrawer.classList.remove("open");
+    });
+
+    document.getElementById("menuToggleBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      menuDrawer.classList.toggle("open");
+      langDropdown.classList.remove("open");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!menuDrawer.contains(e.target) && !document.getElementById("menuToggleBtn").contains(e.target)) {
+        menuDrawer.classList.remove("open");
+      }
+      if (!langDropdown.contains(e.target) && !document.getElementById("flagMenuBtn").contains(e.target)) {
+        langDropdown.classList.remove("open");
+      }
+    });
+
+    document.getElementById("catToggleBtn").addEventListener("click", () => {
+      catBody.classList.toggle("open");
+      catArrow.classList.toggle("open");
+    });
+
+    function renderCategoriesUI() {
+      const t = I18N[currentLang] || I18N.ar;
+      const chipsEl = document.getElementById("catChips");
+      const selectEl = document.getElementById("newCategory");
+      const percentSelectEl = document.getElementById("percentTargetCategory");
+      const manageListEl = document.getElementById("catManageList");
+
+      const allChip = `<button class="cat-chip ${selectedCategory === "" ? "active" : ""}" type="button" onclick="selectCategoryFilter('')">${t.allCats}</button>`;
+      const catChips = categories
+        .map(
+          (c, idx) =>
+            `<button class="cat-chip ${selectedCategory === c ? "active" : ""}" type="button" onclick="selectCategoryFilterByIndex(${idx})">${c}</button>`
+        )
+        .join("");
+      chipsEl.innerHTML = allChip + catChips;
+
+      const currentSelectVal = selectEl.value;
+      const optionsHtml = categories.map((c) => `<option value="${c.replace(/"/g, "&quot;")}">${c}</option>`).join("");
+      selectEl.innerHTML = `<option value="">${t.categoriesTitle}</option>` + optionsHtml;
+      selectEl.value = categories.includes(currentSelectVal) ? currentSelectVal : "";
+
+      const currentPercentVal = percentSelectEl.value;
+      percentSelectEl.innerHTML = `<option value="">${t.chooseCat}</option>` + optionsHtml;
+      percentSelectEl.value = categories.includes(currentPercentVal) ? currentPercentVal : "";
+
+      manageListEl.innerHTML = categories
+        .map(
+          (c, idx) => `
+          <div class="cat-manage-row">
+            <input type="text" value="${c.replace(/"/g, "&quot;")}" onchange="renameCategory(${idx}, this.value)" />
+            <button class="btn btn-sm" type="button" onclick="removeCategory(${idx})">×</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function selectCategoryFilter(cat) {
+      selectedCategory = cat;
+      renderCategoriesUI();
+      renderProducts();
+    }
+
+    function selectCategoryFilterByIndex(idx) {
+      const cat = categories[idx] || "";
+      selectCategoryFilter(cat);
+    }
+
+    document.getElementById("addCatBtn").addEventListener("click", () => {
+      const input = document.getElementById("newCatInput");
+      const val = input.value.trim();
+      if (!val || categories.includes(val)) return;
+      categories.push(val);
+      saveCategories();
+      input.value = "";
+      renderCategoriesUI();
+    });
+
+    function renameCategory(idx, newVal) {
+      const clean = newVal.trim();
+      if (!clean) return;
+      const oldName = categories[idx];
+      categories[idx] = clean;
+      products = products.map((p) => (p.category === oldName ? { ...p, category: clean } : p));
+      if (selectedCategory === oldName) selectedCategory = clean;
+      saveCategories();
+      saveProducts();
+      renderCategoriesUI();
+      renderProducts();
+    }
+
+    function removeCategory(idx) {
+      const removed = categories[idx];
+      categories.splice(idx, 1);
+      products = products.map((p) => (p.category === removed ? { ...p, category: "" } : p));
+      if (selectedCategory === removed) selectedCategory = "";
+      saveCategories();
+      saveProducts();
+      renderCategoriesUI();
+      renderProducts();
+    }
+
+    function increasePriceByPercent(rawPrice, pct) {
+      const str = String(rawPrice || "").trim();
+      if (!str) return str;
+      const match = str.match(/-?\d+(?:\.\d+)?/);
+      if (!match) return str;
+      const baseNum = parseFloat(match[0]);
+      if (Number.isNaN(baseNum)) return str;
+      const increased = baseNum * (1 + pct / 100);
+      const formatted = Number.isInteger(increased)
+        ? String(increased)
+        : String(Math.round(increased * 100) / 100);
+      return str.replace(match[0], formatted);
+    }
+
+    document.getElementById("applyPercentBtn").addEventListener("click", () => {
+      const targetCat = document.getElementById("percentTargetCategory").value;
+      const rawPct = document.getElementById("percentIncreaseInput").value.trim().replace("%", "");
+      const pct = parseFloat(rawPct);
+      if (!targetCat || Number.isNaN(pct)) return;
+
+      products = products.map((p) =>
+        p.category === targetCat ? { ...p, price: increasePriceByPercent(p.price, pct) } : p
+      );
+      saveProducts();
+      renderProducts();
+    });
+
+    function startEditItem(id, event) {
+      if (event) event.stopPropagation();
+      editingItemId = id;
+      renderProducts();
+    }
+
+    function cancelEditItem(event) {
+      if (event) event.stopPropagation();
+      editingItemId = null;
+      renderProducts();
+    }
+
+    function saveEditedItem(id, event) {
+      if (event) event.stopPropagation();
+      const nameEl = document.getElementById(`edit-name-${id}`);
+      const priceEl = document.getElementById(`edit-price-${id}`);
+      const specEl = document.getElementById(`edit-spec-${id}`);
+      const catEl = document.getElementById(`edit-cat-${id}`);
+      const imgUrlEl = document.getElementById(`edit-img-url-${id}`);
+      const fileEl = document.getElementById(`edit-img-file-${id}`);
+      if (!nameEl) return;
+
+      const updatedFields = {
+        name: nameEl.value.trim() || products.find((p) => p.id === id)?.name || "",
+        price: priceEl ? priceEl.value.trim() : "",
+        spec: specEl ? specEl.value.trim() : "",
+        category: catEl ? catEl.value : ""
+      };
+
+      const applySave = (newImage) => {
+        products = products.map((p) =>
+          p.id === id ? { ...p, ...updatedFields, image: newImage !== undefined ? newImage : p.image } : p
+        );
+        editingItemId = null;
+        saveProducts();
+        renderProducts();
+      };
+
+      if (fileEl && fileEl.files && fileEl.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => applySave(String(reader.result || ""));
+        reader.readAsDataURL(fileEl.files[0]);
+      } else if (imgUrlEl && imgUrlEl.value.trim()) {
+        applySave(imgUrlEl.value.trim());
+      } else {
+        applySave(undefined);
+      }
+    }
+
+    function addToCart(id, event) {
+      if (event) event.stopPropagation();
+      const item = products.find((p) => p.id === id);
+      if (!item) return;
+      const existing = cart.find((c) => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, name: item.name, price: item.price || "", qty: 1 });
+      }
+      renderCartBadge();
+    }
+
+    function renderCartBadge() {
+      document.getElementById("cartCount").textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function changeCartQty(id, delta) {
+      cart = cart
+        .map((c) => (c.id === id ? { ...c, qty: c.qty + delta } : c))
+        .filter((c) => c.qty > 0);
+      renderCartBadge();
+      renderCartModal();
+    }
+
+    function renderCartModal() {
+      const t = I18N[currentLang] || I18N.ar;
+      const container = document.getElementById("cartItems");
+      if (!cart.length) {
+        container.innerHTML = `<p style="color:var(--muted);">${t.cartEmpty}</p>`;
+        cartPaymentStep.classList.remove("active");
+        return;
+      }
+      container.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="cart-row">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="color:var(--muted); font-size:0.84rem;">× ${item.qty}</div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn btn-sm" type="button" onclick="changeCartQty(${item.id}, 1)">+</button>
+              <button class="btn btn-sm" type="button" onclick="changeCartQty(${item.id}, -1)">-</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function selectCartPayment(method, el) {
+      chosenCartPayment = method;
+      document.querySelectorAll("#cartPaymentStep .pay-logo").forEach((btn) => btn.classList.remove("selected"));
+      if (el) el.classList.add("selected");
+      document.getElementById("cartPayAccount").textContent = `${method} — ${PAYMENT_ACCOUNTS[method] || ""}`;
+    }
+
+    function openItemPage(id) {
+      if (editingItemId === id) return;
+      const item = products.find((p) => p.id === id);
+      if (!item) return;
+      activeItem = item;
+      chosenPayment = "";
+      document.getElementById("detailPayAccount").textContent = "";
+      document.querySelectorAll("#detailPaymentStep .pay-logo").forEach((el) => el.classList.remove("selected"));
+      detailPaymentStep.classList.remove("active");
+
+      const detailImg = document.getElementById("detailImg");
+      if (item.image) {
+        detailImg.src = item.image;
+        detailImg.alt = item.name;
+        detailImg.style.display = "block";
+      } else {
+        detailImg.src = "";
+        detailImg.style.display = "none";
+      }
+
+      document.getElementById("detailName").textContent = item.name;
+      document.getElementById("detailCat").textContent = item.category || "";
+      document.getElementById("detailPrice").textContent = item.price ? `${item.price}` : "";
+      document.getElementById("detailSpec").textContent = item.spec || "";
+
+      homeView.style.display = "none";
+      itemDetailPage.classList.add("active");
+      backBar.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      activeItem = null;
+      itemDetailPage.classList.remove("active");
+      backBar.classList.remove("active");
+      homeView.style.display = "block";
+    }
+
+    document.getElementById("backHomeBtn").addEventListener("click", goHome);
+
+    document.getElementById("startItemBuyBtn").addEventListener("click", () => {
+      detailPaymentStep.classList.add("active");
+    });
+
+    document.getElementById("detailAddCartBtn").addEventListener("click", () => {
+      if (activeItem) addToCart(activeItem.id);
+    });
+
+    function selectPayment(method, el) {
+      chosenPayment = method;
+      document.querySelectorAll("#detailPaymentStep .pay-logo").forEach((btn) => btn.classList.remove("selected"));
+      if (el) el.classList.add("selected");
+      document.getElementById("detailPayAccount").textContent = `${method} — ${PAYMENT_ACCOUNTS[method] || ""}`;
+    }
+
+    document.getElementById("confirmDetailOrderBtn").addEventListener("click", () => {
+      if (!activeItem) return;
+      const lines = [`Item: ${activeItem.name}`];
+      if (activeItem.category) lines.push(`Category: ${activeItem.category}`);
+      if (activeItem.price) lines.push(`Price: ${activeItem.price}`);
+      if (chosenPayment) lines.push(`Payment: ${chosenPayment}`);
+      const message = `Order - El Shorouk Electric:\n${lines.join("\n")}`;
+      window.open(`https://wa.me/${PRIMARY_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    });
+
+    function setAdminMode(active) {
+      isAdmin = active;
+      if (!active) editingItemId = null;
+      document.body.classList.toggle("admin-mode", active);
+      adminPanel.classList.toggle("active", active);
+      adminToast.classList.toggle("show", active);
+      if (active) {
+        document.getElementById("visitorCountNumber").textContent = visitorCount;
+      }
+      renderCategoriesUI();
+      renderProducts();
+    }
+
+    function normalizeText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[أإآا]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .trim();
+    }
+
+    function getSearchRank(product, rawQuery) {
+      const q = normalizeText(rawQuery);
+      if (!q) return 0;
+
+      const name = normalizeText(product.name);
+      const spec = normalizeText(product.spec);
+      const cat = normalizeText(product.category);
+      const combined = `${name} ${spec} ${cat}`;
+
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const allMatch = tokens.every((tok) => combined.includes(tok));
+      if (!allMatch) return -1;
+
+      if (name.startsWith(q)) return 100;
+      if (name.includes(q)) return 80;
+      if (spec.startsWith(q)) return 65;
+      if (spec.includes(q)) return 50;
+      if (name.split(/\s+/).some((w) => w.startsWith(tokens[0]))) return 40;
+      if (spec.split(/\s+/).some((w) => w.startsWith(tokens[0]))) return 30;
+      return 10;
+    }
+
+    function handleSearchValue(rawVal) {
+      if (rawVal === ADMIN_SECRET) {
+        setAdminMode(true);
+        searchInput.value = "";
+        currentFilter = "";
+        renderProducts();
+        return;
+      }
+      currentFilter = rawVal;
+      renderProducts();
+    }
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleSearchValue(searchInput.value);
+    });
+
+    searchInput.addEventListener("input", () => {
+      handleSearchValue(searchInput.value);
+    });
+
+    document.getElementById("exitAdminBtn").addEventListener("click", () => setAdminMode(false));
+
+    function createProductRecord(name, price, spec, category, image) {
+      products.unshift({ id: Date.now(), name, price, spec, category, image });
+      saveProducts();
+      document.getElementById("newName").value = "";
+      document.getElementById("newPrice").value = "";
+      document.getElementById("newSpec").value = "";
+      document.getElementById("newImageUrl").value = "";
+      document.getElementById("newImageFile").value = "";
+      renderProducts();
+    }
+
+    document.getElementById("addProductBtn").addEventListener("click", () => {
+      const name = document.getElementById("newName").value.trim();
+      const price = document.getElementById("newPrice").value.trim();
+      const spec = document.getElementById("newSpec").value.trim();
+      const category = document.getElementById("newCategory").value;
+      const imageUrl = document.getElementById("newImageUrl").value.trim();
+      const fileInput = document.getElementById("newImageFile");
+
+      if (!name) return;
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          createProductRecord(name, price, spec, category, String(reader.result || ""));
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        createProductRecord(name, price, spec, category, imageUrl);
+      }
+    });
+
+    function deleteItem(id) {
+      if (editingItemId === id) editingItemId = null;
+      products = products.filter((p) => p.id !== id);
+      saveProducts();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const t = I18N[currentLang] || I18N.ar;
+      const list = products
+        .filter((p) => !selectedCategory || p.category === selectedCategory)
+        .map((p) => ({ item: p, rank: getSearchRank(p, currentFilter) }))
+        .filter((entry) => entry.rank >= 0)
+        .sort((a, b) => b.rank - a.rank)
+        .map((entry) => entry.item);
+
+      if (!list.length) {
+        productsGrid.innerHTML = "";
+        return;
+      }
+
+      const catOptions = (currentCat) =>
+        `<option value="">${t.categoriesTitle}</option>` +
+        categories
+          .map(
+            (c) =>
+              `<option value="${c.replace(/"/g, "&quot;")}" ${c === currentCat ? "selected" : ""}>${c}</option>`
+          )
+          .join("");
+
+      productsGrid.innerHTML = list
+        .map((p) => {
+          const isEditing = editingItemId === p.id;
+          return `
+          <article class="card" onclick="openItemPage(${p.id})">
+            <div>
+              ${p.image ? `<img class="card-img" src="${p.image}" alt="${p.name.replace(/"/g, "&quot;")}" />` : ""}
+              <h3 style="margin-top:${p.image ? "10px" : "0"};">${p.name}</h3>
+              ${p.category ? `<p style="color:var(--red); font-size:0.84rem; font-weight:600; margin-top:2px;">${p.category}</p>` : ""}
+              ${p.spec ? `<p style="color:var(--muted); font-size:0.9rem; margin-top:4px;">${p.spec}</p>` : ""}
+              ${p.price ? `<div class="card-price">${p.price}</div>` : ""}
+            </div>
+            <div>
+              <div class="admin-actions-row" onclick="event.stopPropagation()">
+                <button class="btn btn-sm" type="button" onclick="startEditItem(${p.id}, event)">${t.editBtn}</button>
+                <button class="btn btn-sm" type="button" onclick="deleteItem(${p.id})">×</button>
+              </div>
+              ${
+                isEditing
+                  ? `
+                <div class="inline-edit-box" onclick="event.stopPropagation()">
+                  <input type="text" id="edit-name-${p.id}" value="${(p.name || "").replace(/"/g, "&quot;")}" placeholder="${t.newName}" />
+                  <input type="text" id="edit-price-${p.id}" value="${(p.price || "").replace(/"/g, "&quot;")}" placeholder="${t.newPrice}" />
+                  <input type="text" id="edit-spec-${p.id}" value="${(p.spec || "").replace(/"/g, "&quot;")}" placeholder="${t.newSpec}" />
+                  <select id="edit-cat-${p.id}">${catOptions(p.category || "")}</select>
+                  <input type="text" id="edit-img-url-${p.id}" placeholder="${t.newImageUrl}" />
+                  <input type="file" id="edit-img-file-${p.id}" accept="image/*" />
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="btn btn-red btn-sm" type="button" onclick="saveEditedItem(${p.id}, event)">${t.saveEditBtn}</button>
+                    <button class="btn btn-sm" type="button" onclick="cancelEditItem(event)">${t.cancelEditBtn}</button>
+                  </div>
+                </div>
+              `
+                  : ""
+              }
+              <div class="card-footer-row" onclick="event.stopPropagation()">
+                <button class="btn btn-red btn-sm" type="button" onclick="addToCart(${p.id}, event)">${t.addToCart}</button>
+              </div>
+            </div>
+          </article>
+        `;
+        })
+        .join("");
+    }
+
+    function openWhatsappModal() {
+      waModal.classList.add("open");
+    }
+
+    document.getElementById("openWaModal").addEventListener("click", openWhatsappModal);
+    document.getElementById("floatingWaBtn").addEventListener("click", openWhatsappModal);
+    document.getElementById("closeWaModal").addEventListener("click", () => waModal.classList.remove("open"));
+    waModal.addEventListener("click", (e) => {
+      if (e.target === waModal) waModal.classList.remove("open");
+    });
+
+    document.getElementById("topCartBtn").addEventListener("click", () => {
+      renderCartModal();
+      cartModal.classList.add("open");
+    });
+    document.getElementById("closeCartModal").addEventListener("click", () => cartModal.classList.remove("open"));
+    cartModal.addEventListener("click", (e) => {
+      if (e.target === cartModal) cartModal.classList.remove("open");
+    });
+
+    document.getElementById("cartBuyBtn").addEventListener("click", () => {
+      if (!cart.length) return;
+      cartPaymentStep.classList.add("active");
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      cart = [];
+      chosenCartPayment = "";
+      document.getElementById("cartPayAccount").textContent = "";
+      document.querySelectorAll("#cartPaymentStep .pay-logo").forEach((btn) => btn.classList.remove("selected"));
+      renderCartBadge();
+      renderCartModal();
+    });
+
+    document.getElementById("confirmCartOrderBtn").addEventListener("click", () => {
+      if (!cart.length) return;
+      const lines = cart.map((c) => `- ${c.name} (x${c.qty})`);
+      if (chosenCartPayment) lines.push(`Payment: ${chosenCartPayment}`);
+      const message = `Order - El Shorouk Electric:\n${lines.join("\n")}`;
+      window.open(`https://wa.me/${PRIMARY_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    });
+
+    const initialLang = (() => {
+      try { return localStorage.getItem(LANG_KEY) || "ar"; } catch (e) { return "ar"; }
+    })();
+
+    renderCartBadge();
+    setLanguage(initialLang);
+  </script>
+</body>
+</html>
